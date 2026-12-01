@@ -64,6 +64,7 @@ export const register: Register = on => {
             )
           }
           const st = STYLE[s.kind]
+          const followsBox = tail[i - 1]?.type === 'box'
           return (
             <Box
               key={`b${i}`}
@@ -71,7 +72,7 @@ export const register: Register = on => {
               borderStyle="round"
               borderColor={st.color}
               paddingX={1}
-              marginTop={1}
+              marginTop={followsBox ? 0 : 1}
             >
               <Text bold color={st.color}>
                 {st.icon} {st.label}
