@@ -10,21 +10,22 @@ Personal Claude Code mods, packaged as one local plugin marketplace.
 
 ## Install on a machine
 
-Clone the repo, then register it as a marketplace and install the mods:
+Clone the repo anywhere, then register the clone as a marketplace and install the mods:
 
 ```sh
-git clone <this-repo-url> ~/Documents/Perso/Projects/claude-mods
-claude plugin marketplace add ~/Documents/Perso/Projects/claude-mods
+git clone git@github.com:cedricrabarijohn/claude-mods.git
+cd claude-mods
+claude plugin marketplace add "$PWD"
 claude plugin install verify-boxes@claude-mods
 ```
 
-A marketplace added from a folder is read from that folder directly.
+A marketplace added from a folder is read from that folder directly, so keep the clone where it is.
 After a `git pull`, run `/reload-plugins` in an open session to pick up changes.
 
-Once the repo is on GitHub, a machine can also install without cloning:
+A machine can also install from GitHub without cloning:
 
 ```
-/plugin install verify-boxes --marketplace <owner>/claude-mods
+/plugin install verify-boxes --marketplace cedricrabarijohn/claude-mods
 ```
 
 ## Develop
