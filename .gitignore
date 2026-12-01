@@ -1,0 +1,4 @@
+# Written by Claude Code when it loads a mod; regenerated per machine.
+*/.claude-plugin/types/
+*/tsconfig.json
+node_modules/
