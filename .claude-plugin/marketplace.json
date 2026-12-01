@@ -5,7 +5,7 @@
     {
       "name": "verify-boxes",
       "source": "./verify-boxes",
-      "description": "Ends work reports with colored Checked / Inferred / Not checked boxes"
+      "description": "Ends work reports with colored Checked / Inferred / Not checked / Actions left boxes"
     }
   ]
 }

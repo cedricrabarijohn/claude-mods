@@ -1,5 +1,5 @@
 {
   "name": "verify-boxes",
   "version": "0.1.0",
-  "description": "Ends work reports with colored Checked / Inferred / Not checked boxes"
+  "description": "Ends work reports with colored Checked / Inferred / Not checked / Actions left boxes"
 }

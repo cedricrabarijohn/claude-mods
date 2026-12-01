@@ -6,6 +6,7 @@ const STYLE: Record<Kind, { icon: string; label: string; color: string }> = {
   checked: { icon: '✓', label: 'Checked', color: 'green' },
   inferred: { icon: '~', label: 'Inferred', color: 'yellow' },
   unchecked: { icon: '?', label: 'Not checked', color: 'red' },
+  actions: { icon: '→', label: 'Actions left', color: 'cyan' },
 }
 
 const INSTRUCTIONS = `# Verification report
@@ -21,8 +22,11 @@ When you finish a task that changed code, integrated a feature, fixed a bug, or 
 **? Not checked**
 - What you did not verify and that could matter: untested paths, code you did not read, environments you did not run.
 
+**→ Actions left**
+- What still has to happen for the task to be done: steps the user must take (push, reload, approve, test on their machine) and follow-ups you did not do. Say who does each one.
+
 Rules:
-- Keep the three headings verbatim, each on its own line, each followed only by "- " bullets.
+- Keep the four headings verbatim, each on its own line, each followed only by "- " bullets.
 - Put a section with nothing in it as a single bullet "- Nothing."
 - Be honest: a claim goes under Checked only if you actually observed it in this session.
 - Skip the report for pure questions, chit-chat, and replies where no work was done.`

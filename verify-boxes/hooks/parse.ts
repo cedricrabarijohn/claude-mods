@@ -1,17 +1,18 @@
-export type Kind = 'checked' | 'inferred' | 'unchecked'
+export type Kind = 'checked' | 'inferred' | 'unchecked' | 'actions'
 
 export type Segment =
   | { type: 'text'; text: string }
   | { type: 'box'; kind: Kind; body: string }
 
-// A heading line such as "**✓ Checked**", "### ~ Inferred" or "? Not checked:".
+// A heading line such as "**✓ Checked**", "### ~ Inferred", "? Not checked:" or "**→ Actions left**".
 const HEADING =
-  /^\s*(?:#{1,6}\s*)?(?:\*\*)?\s*(✓|✔|~|\?)?\s*(checked|inferred|not checked)\s*:?\s*(?:\*\*)?\s*:?\s*$/i
+  /^\s*(?:#{1,6}\s*)?(?:\*\*)?\s*(✓|✔|~|\?|→)?\s*(checked|inferred|not checked|actions left)\s*:?\s*(?:\*\*)?\s*:?\s*$/i
 
 const KIND_BY_LABEL: Record<string, Kind> = {
   checked: 'checked',
   inferred: 'inferred',
   'not checked': 'unchecked',
+  'actions left': 'actions',
 }
 
 const headingKind = (line: string): Kind | undefined => {

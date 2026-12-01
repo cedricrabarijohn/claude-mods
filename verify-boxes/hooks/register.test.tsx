@@ -10,7 +10,10 @@ const REPLY = `Done. The importer now retries.
 - Startup replay goes through readAll.
 
 **? Not checked**
-- Snapshot loading.`
+- Snapshot loading.
+
+**→ Actions left**
+- You: run \`/reload-plugins\`.`
 
 const site = (text: string, surface: 'terminal' | 'desktop') => ({
   plugin: 'verify-boxes',
@@ -19,7 +22,7 @@ const site = (text: string, surface: 'terminal' | 'desktop') => ({
   props: { text, isFirstOfReply: true },
 }) as const
 
-test('a reply with a report draws three colored boxes', async ($, on) => {
+test('a reply with a report draws four colored boxes', async ($, on) => {
   on('ui.render', ($, e) => {
     const { Text } = $.ui.resolve(e)
     return <Text>engine</Text>
@@ -31,6 +34,8 @@ test('a reply with a report draws three colored boxes', async ($, on) => {
     expect(await ui.find({ type: 'Text', text: /~ Inferred/ })).toBeTruthy()
     expect(await ui.find({ type: 'Text', text: /\? Not checked/ })).toBeTruthy()
     expect(await ui.find({ type: 'Markdown', text: /Snapshot loading/ })).toBeTruthy()
+    expect(await ui.find({ type: 'Text', text: /→ Actions left/ })).toBeTruthy()
+    expect(await ui.find({ type: 'Markdown', text: /reload-plugins/ })).toBeTruthy()
     await ui.unmount()
   }
 })
