@@ -2,6 +2,14 @@
 
 Ends Claude's work replies with a verification report, and draws each section of the report as a colored box in the transcript.
 
+## Install
+
+```
+/plugin install verify-boxes --marketplace cedricrabarijohn/claude-mods
+```
+
+To install from a clone instead, see the [root README](../README.md#install-on-a-machine).
+
 ## The boxes
 
 | Box | Color | Holds |
