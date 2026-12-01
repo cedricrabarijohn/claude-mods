@@ -6,7 +6,7 @@ Personal Claude Code mods, packaged as one local plugin marketplace.
 
 | Mod | What it does |
 | --- | --- |
-| `verify-boxes` | Asks Claude to end work replies with a **✓ Checked / ~ Inferred / ? Not checked / → Actions left** report, and draws each section as a colored box (green, yellow, red, cyan) in the transcript. |
+| [`verify-boxes`](verify-boxes/) | Asks Claude to end work replies with a **✓ Checked / ~ Inferred / ? Not checked / → Actions left** report, and draws each section as a colored box (green, yellow, red, cyan) in the transcript. |
 
 ## Install on a machine
 
